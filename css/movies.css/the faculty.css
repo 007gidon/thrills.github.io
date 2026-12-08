@@ -234,3 +234,20 @@ footer {
 #wassup{
     font-size: 50px;
 }
+/* Match the larger desktop presentation while retaining the original flow. */
+@media (min-width: 1400px) {
+    html:root { font-size: clamp(15px, 1.220703125vw, 23.4375px); }
+    body > nav.menu { height: 4.26667rem; line-height: 4.26667rem; }
+    nav.menu #hello { font-size: 2.66667rem; margin-left: 1rem; margin-right: 6.66667rem; }
+    nav.menu ul a { padding-inline: 1rem; }
+    .body .box { width: 74.66667rem; padding: 1.33333rem; }
+    .body .box2 { padding-right: 1rem; }
+    .body .picture #img {
+        width: 15rem; height: 20rem;
+        padding: 1.66667rem 1rem 0;
+    }
+    .body #wassup { font-size: 3.33333rem; padding-right: 1rem; }
+    .body .box2 h4 span { font-size: 1.53333rem; padding-inline: .66667rem; }
+    .body .box2 .button a { padding: .4rem 1.33333rem; margin: .33333rem .66667rem .33333rem 0; }
+    .body #pi { font-size: 1.33333rem; }
+}
