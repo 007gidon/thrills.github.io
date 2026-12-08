@@ -1,0 +1,41 @@
+#watchlist-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+[data-watch-title].is-saved {
+    border-color: #e1b1a8;
+    color: #ffded7;
+}
+.watchlist-panel {
+    width: min(90%, 50rem);
+    margin: 2.5rem auto 4rem;
+}
+.watchlist-panel h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+.watchlist-panel .watchlist-note { font-size: 1rem; }
+.watchlist-panel table {
+    width: 100%;
+    table-layout: auto;
+    margin-inline: 0;
+    overflow-wrap: anywhere;
+}
+.watchlist-panel th:first-child,
+.watchlist-panel td:first-child { width: 3rem; }
+.watchlist-panel th:last-child,
+.watchlist-panel td:last-child { width: 7rem; }
+.watchlist-panel .clear-button,
+.watchlist-panel .watchlist-remove {
+    border: 1px solid #b86462;
+    background: #2a1719;
+    color: #fff4ee;
+    cursor: pointer;
+    min-height: 44px;
+    padding: .45rem .65rem;
+    margin: .35rem 0;
+}
+.watchlist-panel .clear-button:disabled { opacity: .55; cursor: default; }
+.watchlist-panel button:focus-visible,
+[data-watch-title]:focus-visible { outline: 2px solid #ffca92; outline-offset: 3px; }
