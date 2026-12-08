@@ -1,7 +1,7 @@
 /* Set the font family and background image for the entire body */
 body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background-image: url(/pictures/The\ Dark\ and\ the\ Wicked\ wallpaper.cHJkLWVtcy1hc3NldHMvbW92aWVzLzlmNDE3YjY2LTFmN2EtNGI4ZS05NmUxLTMzNmE0NGJmYzU5Mi53ZWJw); 
+    background-image: url("../../pictures/The Dark and the Wicked wallpaper.cHJkLWVtcy1hc3NldHMvbW92aWVzLzlmNDE3YjY2LTFmN2EtNGI4ZS05NmUxLTMzNmE0NGJmYzU5Mi53ZWJw.jpg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
