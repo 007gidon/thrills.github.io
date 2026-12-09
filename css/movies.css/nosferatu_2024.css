@@ -40,11 +40,11 @@ nav.menu {
 #hello {
     font-family: 'Times New Roman', Times, serif;
     color: #e6e6e6;
-    margin-left: 15px;
-    font-size: 40px;
+    margin-left: calc(15 * var(--desktop-unit, 1px));
+    font-size: calc(40 * var(--desktop-unit, 1px));
     text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.9), 0 0 10px rgba(139, 0, 0, 0.6);
     float: left;
-    margin-right: 100px;
+    margin-right: calc(100 * var(--desktop-unit, 1px));
     transition: 0.5s;
 }
 
@@ -57,7 +57,7 @@ nav.menu {
 
 /* Styling for the first letter of the 'hello' element - Blood Red Gothic Drop Cap */
 #hello::first-letter {
-    font-size: 55px;
+    font-size: calc(55 * var(--desktop-unit, 1px));
     font-weight: bold;
     color: #8b0000;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
@@ -71,10 +71,10 @@ footer {
     background-position: center;
     color: #c9a96e;
     text-align: center;
-    padding: 25px;
+    padding: calc(25 * var(--desktop-unit, 1px));
     font-family: 'Times New Roman', Times, serif;
-    letter-spacing: 4px;
-    font-size: 22px;
+    letter-spacing: calc(4 * var(--desktop-unit, 1px));
+    font-size: calc(22 * var(--desktop-unit, 1px));
     border-top: 2px solid #5a0000;
     box-shadow: inset 0 15px 25px rgba(0, 0, 0, 0.9);
     text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
@@ -82,9 +82,9 @@ footer {
 
 /* Styling for a container with class 'box' - The Gothic Altar Card */
 .box {
-    width: 1120px;
-    padding: 30px;
-    margin: 30px auto;
+    width: calc(1120 * var(--desktop-unit, 1px));
+    padding: calc(30 * var(--desktop-unit, 1px));
+    margin: calc(30 * var(--desktop-unit, 1px)) auto;
     background: rgba(12, 8, 8, 0.8);
     border: 1px solid rgba(139, 0, 0, 0.3);
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), inset 0 0 60px rgba(0, 0, 0, 0.8);
@@ -95,13 +95,13 @@ footer {
 /* Styling for a nested container with class 'box2' inside 'box' */
 .box .box2 {
     color: #e0d8cc;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 /* Styling for images inside an element with class 'picture' */
 .picture img {
-    width: 225px;
-    height: 300px;
+    width: calc(225 * var(--desktop-unit, 1px));
+    height: calc(300 * var(--desktop-unit, 1px));
     padding-left: 0;
     padding-top: 0;
     border: 1px solid #4a0000;
@@ -119,22 +119,22 @@ footer {
 /* Styling for an element with ID 'img' */
 #img {
     float: left;
-    padding-right: 20px;
+    padding-right: calc(20 * var(--desktop-unit, 1px));
 }
 
 /* Styling for heading level 1 - Gothic Nosferatu Style */
 h1 {
     font-family: 'Times New Roman', Times, serif;
     color: #a30000;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
     font-size: 3.5rem;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: calc(3 * var(--desktop-unit, 1px));
     text-transform: uppercase;
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9), 0 0 20px rgba(139, 0, 0, 0.6);
     border-bottom: 1px solid rgba(139, 0, 0, 0.4);
-    padding-bottom: 8px;
-    margin-bottom: 20px;
+    padding-bottom: calc(8 * var(--desktop-unit, 1px));
+    margin-bottom: calc(20 * var(--desktop-unit, 1px));
 }
 
 /* Styling for paragraphs */
@@ -154,14 +154,14 @@ p {
 li {
     list-style: none;
     color: #d1c7bd;
-    margin-bottom: 10px;
+    margin-bottom: calc(10 * var(--desktop-unit, 1px));
 }
 
 /* Styling for span elements with border */
 span {
-    padding: 0 12px;
+    padding: 0 calc(12 * var(--desktop-unit, 1px));
     border-right: 1px solid rgba(219, 197, 163, 0.3);
-    font-size: 20px;
+    font-size: calc(20 * var(--desktop-unit, 1px));
     color: #e6d7c3;
 }
 
@@ -174,29 +174,29 @@ span:last-child {
 .box2 h4 span i {
     background-color: #5a0000;
     color: #f1ebd9;
-    padding: 3px 6px;
+    padding: calc(3 * var(--desktop-unit, 1px)) calc(6 * var(--desktop-unit, 1px));
     border-radius: 2px;
 }
 
 /* Styling for a button inside an element with class 'box2' */
 .box2 .button {
     position: relative;
-    margin: 20px 0;
+    margin: calc(20 * var(--desktop-unit, 1px)) 0;
 }
 
 /* Styling for links inside the button with specific hover effects - Dark Romantic/Gothic Buttons */
 .box2 .button a {
     position: relative;
     display: inline-block;
-    padding: 8px 22px;
-    margin-right: 12px;
-    margin-top: 5px;
-    margin-bottom: 5px;
+    padding: calc(8 * var(--desktop-unit, 1px)) calc(22 * var(--desktop-unit, 1px));
+    margin-right: calc(12 * var(--desktop-unit, 1px));
+    margin-top: calc(5 * var(--desktop-unit, 1px));
+    margin-bottom: calc(5 * var(--desktop-unit, 1px));
     background: rgba(20, 10, 10, 0.8);
     color: #e6d7c3;
     text-decoration: none;
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: calc(2 * var(--desktop-unit, 1px));
     text-transform: uppercase;
     transition: 0.5s ease;
     cursor: pointer;
@@ -230,11 +230,11 @@ span:last-child {
 
 /* Styling for an element with ID 'pi' - Sub-headings like Gothic Horror / Supernatural */
 #pi {
-    font-size: 22px;
+    font-size: calc(22 * var(--desktop-unit, 1px));
     color: #b30000;
     font-family: 'Times New Roman', Times, serif;
     font-weight: bold;
-    letter-spacing: 1px;
-    margin-top: 15px;
+    letter-spacing: calc(1 * var(--desktop-unit, 1px));
+    margin-top: calc(15 * var(--desktop-unit, 1px));
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
 }

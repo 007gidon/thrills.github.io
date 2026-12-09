@@ -61,22 +61,22 @@ a.active {
   /* Set font family */
   color: #fff;
   /* Set text color */
-  margin-left: 15px;
+  margin-left: calc(15 * var(--desktop-unit, 1px));
   /* Set left margin */
-  font-size: 40px;
+  font-size: calc(40 * var(--desktop-unit, 1px));
   /* Set font size */
   text-shadow: 8px 2px 4px rgba(0, 0, 0, 0.8);
   /* Add text shadow */
   float: left;
   /* Float element to the left */
-  margin-right: 100px;
+  margin-right: calc(100 * var(--desktop-unit, 1px));
   /* Set right margin */
   transition: 0.5s;
   /* Add transition effect */
 }
 
 #hello::first-letter {
-  font-size: 50px;
+  font-size: calc(50 * var(--desktop-unit, 1px));
   /* Increase font size of first letter */
   font-weight: bold;
   /* Make first letter bold */
@@ -103,7 +103,7 @@ a.active {
   /* Set width to 100% */
   min-height: 100vh;
   /* Set relative minimum height according to the screen */
-  padding: 0 80px;
+  padding: 0 calc(80 * var(--desktop-unit, 1px));
   /* Set padding */
   display: flex;
   /* Use flexbox layout */
@@ -139,7 +139,7 @@ a.active {
   /* עיצוב מיקום התוכן . */
   position: relative;
   /* Set position to relative */
-  max-width: 550px;
+  max-width: calc(550 * var(--desktop-unit, 1px));
   /* Set maximum width-קיבוע */
   display: none;
   /* apply content-בלי זה הכל יהיה מבולגן, הכל יהיה בחוץ */
@@ -159,11 +159,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position relative to the nearest ancestor */
-  bottom: 170px;
+  bottom: calc(170 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 200px;
+  width: calc(200 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 150px;
+  height: calc(150 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -171,11 +171,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 150px;
+  bottom: calc(150 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 250px;
+  width: calc(250 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 150px;
+  height: calc(150 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -183,11 +183,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 120px;
+  bottom: calc(120 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 200px;
+  width: calc(200 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 160px;
+  height: calc(160 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -195,11 +195,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 100px;
+  bottom: calc(100 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 200px;
+  width: calc(200 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 200px;
+  height: calc(200 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -207,11 +207,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 120px;
+  bottom: calc(120 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 200px;
+  width: calc(200 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 150px;
+  height: calc(150 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -219,11 +219,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 140px;
+  bottom: calc(140 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 200px;
+  width: calc(200 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 200px;
+  height: calc(200 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -231,11 +231,11 @@ a.active {
   /* עיצוב כותרת הסרט (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 140px;
+  bottom: calc(140 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  width: 150px;
+  width: calc(150 * var(--desktop-unit, 1px));
   /* Set width */
-  height: 150px;
+  height: calc(150 * var(--desktop-unit, 1px));
   /* Set height */
 }
 
@@ -259,15 +259,15 @@ h4 span:last-child::after {
   /* Set text color */
   font-weight: 400;
   /* Set font weight */
-  font-size: 20px;
+  font-size: calc(20 * var(--desktop-unit, 1px));
   /* Set font size */
-  margin-top: 180px;
+  margin-top: calc(180 * var(--desktop-unit, 1px));
   /* Set top margin */
 }
 
 span {
   /* עיצוב המילים עם מסגרות של H4.*/
-  padding: 0 10px;
+  padding: 0 calc(10 * var(--desktop-unit, 1px));
   /* Set padding */
   border-right: 1px solid rgba(255, 255, 255, 0.5);
   /* Add right border */
@@ -305,13 +305,13 @@ span:last-child {
   /* Set position to relative */
   display: inline-block;
   /* Display as inline-block */
-  padding: 6px 20px;
+  padding: calc(6 * var(--desktop-unit, 1px)) calc(20 * var(--desktop-unit, 1px));
   /* Set padding */
-  margin-right: 10px;
+  margin-right: calc(10 * var(--desktop-unit, 1px));
   /* Set right margin */
-  margin-top: 5px;
+  margin-top: calc(5 * var(--desktop-unit, 1px));
   /* Set top margin */
-  margin-bottom: 5px;
+  margin-bottom: calc(5 * var(--desktop-unit, 1px));
   /* Set bottom margin */
   background: var(--primary);
   /* Set background color */
@@ -321,7 +321,7 @@ span:last-child {
   /* Remove text decoration */
   font-weight: 500;
   /* Set font weight */
-  letter-spacing: 1px;
+  letter-spacing: calc(1 * var(--desktop-unit, 1px));
   /* Set letter spacing */
   text-transform: uppercase;
   /* Transform text to uppercase */
@@ -363,7 +363,7 @@ span:last-child {
   /* עיצוב קופסת הסליידר.*/
   position: relative;
   /* Set position to relative */
-  min-width: 500px;
+  min-width: calc(500 * var(--desktop-unit, 1px));
   /* Set minimum width */
   background: rgba(0, 0, 0, 0.2);
   /* Set background color with opacity */
@@ -389,7 +389,7 @@ span:last-child {
 
 .carousel .carousel-item img {
   /* עיצוב תמונת הפוסטר (PNG).*/
-  max-width: 235px;
+  max-width: calc(235 * var(--desktop-unit, 1px));
   /* Set maximum width */
   border-radius: 10px;
   /* Set border radius */
@@ -401,9 +401,9 @@ span:last-child {
   /* עיצוב כפתור הטריילר*/
   position: absolute;
   /* Set position to absolute */
-  bottom: 70px;
+  bottom: calc(70 * var(--desktop-unit, 1px));
   /* Position from the bottom */
-  left: 100px;
+  left: calc(100 * var(--desktop-unit, 1px));
   /* Position from the left */
   display: inline-flex;
   /* Use inline-flex layout */
@@ -473,7 +473,7 @@ span:last-child {
 
 .trailer video {
   /* עיצוב סרטון הטריילר (PNG).*/
-  max-width: 900px;
+  max-width: calc(900 * var(--desktop-unit, 1px));
   /* Set maximum width */
   outline: none;
   /* Remove outline */
@@ -484,15 +484,15 @@ span:last-child {
   /* עיצוב כתפור סגירה של הטריילר (PNG).*/
   position: absolute;
   /* Set position to absolute */
-  top: 30px;
+  top: calc(30 * var(--desktop-unit, 1px));
   /* Position from the top */
-  right: 30px;
+  right: calc(30 * var(--desktop-unit, 1px));
   /* Position from the right */
   cursor: pointer;
   /* Set cursor to pointer */
   filter: invert(1);
   /* Invert color */
-  max-width: 30px;
+  max-width: calc(30 * var(--desktop-unit, 1px));
   /* Set maximum width */
 }
 
@@ -503,7 +503,7 @@ footer {
   background-position: center;
   background-repeat: no-repeat;
   text-align: center;
-  padding: 50px 20px;
+  padding: calc(50 * var(--desktop-unit, 1px)) calc(20 * var(--desktop-unit, 1px));
   width: 100%;
   border-top: 2px solid #2a0808;
   /* פס הפרדה עדין וכהה למעלה */
@@ -518,7 +518,7 @@ footer p {
   /* נותן וייב של קולנוע ישן/תסריט */
   font-size: 1.1rem;
   font-weight: bold;
-  letter-spacing: 3px;
+  letter-spacing: calc(3 * var(--desktop-unit, 1px));
   /* ריווח גותי קלאסי בין האותיות */
   text-transform: uppercase;
   /* הופך את האותיות לגדולות ומרשימות */
@@ -533,12 +533,12 @@ footer p {
   /* The metadata starts 180px into the card. Keep 8px clear above it,
      allowing for the transparent pixels below each logo's visible artwork.
      max() retains the original bottom offset whenever it already clears. */
-  .banner .content { --title-clearance: calc(100% - 180px + 8px); }
-  .banner .content.nosferatu_2024 > .IT { bottom: max(170px, var(--title-clearance)); }
-  .banner .content > .martyrs { bottom: max(100px, calc(var(--title-clearance) - 34px)); }
-  .banner .content > .witch { bottom: max(120px, calc(var(--title-clearance) - 32px)); }
-  .banner .content > .blair { bottom: max(140px, calc(var(--title-clearance) - 8px)); }
-  .banner .content > .scream { bottom: max(120px, calc(var(--title-clearance) - 1px)); }
-  .banner .content > .evil_dead { bottom: max(150px, calc(var(--title-clearance) - 1px)); }
-  .banner .content > .x { bottom: max(140px, calc(var(--title-clearance) - 9px)); }
+  .banner .content { --title-clearance: calc(100% - (180 * var(--desktop-unit, 1px)) + (8 * var(--desktop-unit, 1px))); }
+  .banner .content.nosferatu_2024 > .IT { bottom: max(calc(170 * var(--desktop-unit, 1px)), var(--title-clearance)); }
+  .banner .content > .martyrs { bottom: max(calc(100 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (34 * var(--desktop-unit, 1px)))); }
+  .banner .content > .witch { bottom: max(calc(120 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (32 * var(--desktop-unit, 1px)))); }
+  .banner .content > .blair { bottom: max(calc(140 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (8 * var(--desktop-unit, 1px)))); }
+  .banner .content > .scream { bottom: max(calc(120 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (1 * var(--desktop-unit, 1px)))); }
+  .banner .content > .evil_dead { bottom: max(calc(150 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (1 * var(--desktop-unit, 1px)))); }
+  .banner .content > .x { bottom: max(calc(140 * var(--desktop-unit, 1px)), calc(var(--title-clearance) - (9 * var(--desktop-unit, 1px)))); }
 }

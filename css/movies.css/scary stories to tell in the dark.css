@@ -32,11 +32,11 @@ nav.menu {
 #hello {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: #fff;
-    margin-left: 15px;
-    font-size: 40px;
+    margin-left: calc(15 * var(--desktop-unit, 1px));
+    font-size: calc(40 * var(--desktop-unit, 1px));
     text-shadow: 8px 2px 4px rgba(0, 0, 0, 0.8);
     float: left;
-    margin-right: 100px;
+    margin-right: calc(100 * var(--desktop-unit, 1px));
     transition: 0.5s;
 }
 
@@ -49,7 +49,7 @@ nav.menu {
 
 /* Styling for the first letter of the 'hello' element */
 #hello::first-letter {
-    font-size: 50px;
+    font-size: calc(50 * var(--desktop-unit, 1px));
     font-weight: bold;
     color: #c42525;
     font-family: initial;
@@ -68,16 +68,16 @@ footer {
     background-color: #222;
     color: #FF5733;
     text-align: center;
-    padding: 10px;
+    padding: calc(10 * var(--desktop-unit, 1px));
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    letter-spacing: 3px;
-    font-size: 25px;
+    letter-spacing: calc(3 * var(--desktop-unit, 1px));
+    font-size: calc(25 * var(--desktop-unit, 1px));
 }
 
 /* Styling for a container with class 'box' */
 .box {
-    width: 1120px;
-    padding: 20px;
+    width: calc(1120 * var(--desktop-unit, 1px));
+    padding: calc(20 * var(--desktop-unit, 1px));
     margin: 0 auto;
     background: rgba(0, 0, 0, 0.8);
     position: relative;
@@ -86,15 +86,15 @@ footer {
 /* Styling for a nested container with class 'box2' inside 'box' */
 .box .box2 {
     color: white;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 /* Styling for images inside an element with class 'picture' */
 .picture img {
-    width: 225px;
-    height: 300px;
-    padding-left: 15px;
-    padding-top: 25px;
+    width: calc(225 * var(--desktop-unit, 1px));
+    height: calc(300 * var(--desktop-unit, 1px));
+    padding-left: calc(15 * var(--desktop-unit, 1px));
+    padding-top: calc(25 * var(--desktop-unit, 1px));
     transition: 0.8s;
 }
 
@@ -107,17 +107,17 @@ footer {
 /* Styling for an element with ID 'img' */
 #img {
     float: left;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 /* Styling for heading level 1 */
 h1 {
     color: #800000;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 .box2 h1{
-    font-size: 55px;
+    font-size: calc(55 * var(--desktop-unit, 1px));
 }
 
 /* Styling for paragraphs */
@@ -138,7 +138,7 @@ li {
 
 /* Styling for span elements with border */
 span {
-    padding: 0 10px;
+    padding: 0 calc(10 * var(--desktop-unit, 1px));
     border-right: 1px solid rgba(255, 255, 255, 0.5);
 }
 
@@ -155,7 +155,7 @@ span:last-child {
 
 /* Styling for span elements with a specific font size */
 span {
-    font-size: 23px;
+    font-size: calc(23 * var(--desktop-unit, 1px));
 }
 
 /* Styling for a button inside an element with class 'box2' */
@@ -167,15 +167,15 @@ span {
 .box2 .button a {
     position: relative;
     display: inline-block;
-    padding: 6px 20px;
-    margin-right: 10px;
-    margin-top: 5px;
-    margin-bottom: 5px;
+    padding: calc(6 * var(--desktop-unit, 1px)) calc(20 * var(--desktop-unit, 1px));
+    margin-right: calc(10 * var(--desktop-unit, 1px));
+    margin-top: calc(5 * var(--desktop-unit, 1px));
+    margin-bottom: calc(5 * var(--desktop-unit, 1px));
     background: var(--primary);
     color: wheat;
     text-decoration: none;
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: calc(1 * var(--desktop-unit, 1px));
     text-transform: uppercase;
     transition: 1s;
     cursor: pointer;
@@ -221,7 +221,7 @@ span {
 
 /* Styling for an element with ID 'pi' */
 #pi {
-    font-size: 20px;
+    font-size: calc(20 * var(--desktop-unit, 1px));
     color: #800000;
 }
 
@@ -229,8 +229,8 @@ footer {
     background-color: #222;
     color: #FF5733;
     text-align: center;
-    padding: 10px;
+    padding: calc(10 * var(--desktop-unit, 1px));
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    letter-spacing: 3px;
-    font-size: 25px;
+    letter-spacing: calc(3 * var(--desktop-unit, 1px));
+    font-size: calc(25 * var(--desktop-unit, 1px));
   }

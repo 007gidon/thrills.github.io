@@ -223,5 +223,5 @@ span {
 }
 
 #wassup{
-    font-size: 55px;
+    font-size: calc(55 * var(--desktop-unit, 1px));
 }

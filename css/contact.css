@@ -31,11 +31,11 @@ a.active {
 #hello {
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   color: #fff;
-  margin-left: 15px;
-  font-size: 40px;
+  margin-left: calc(15 * var(--desktop-unit, 1px));
+  font-size: calc(40 * var(--desktop-unit, 1px));
   text-shadow: 8px 2px 4px rgba(0, 0, 0, 0.8);
   float: left;
-  margin-right: 100px;
+  margin-right: calc(100 * var(--desktop-unit, 1px));
   transition: 0.5s;
 }
 
@@ -47,7 +47,7 @@ a.active {
 }
 
 #hello::first-letter {
-  font-size: 50px;
+  font-size: calc(50 * var(--desktop-unit, 1px));
   font-weight: bold;
   color: #c42525;
   font-family: initial;
@@ -68,9 +68,9 @@ footer {
   background-color: #222;
   color: #FF5733;
   text-align: center;
-  padding: 10px;
+  padding: calc(10 * var(--desktop-unit, 1px));
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  letter-spacing: 3px;
-  font-size: 25px;
+  letter-spacing: calc(3 * var(--desktop-unit, 1px));
+  font-size: calc(25 * var(--desktop-unit, 1px));
 }
 

@@ -31,11 +31,11 @@
   #hello {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: #fff;
-    margin-left: 15px;
-    font-size: 40px;
+    margin-left: calc(15 * var(--desktop-unit, 1px));
+    font-size: calc(40 * var(--desktop-unit, 1px));
     text-shadow: 8px 2px 4px rgba(0, 0, 0, 0.8);
     float: left;
-    margin-right: 100px;
+    margin-right: calc(100 * var(--desktop-unit, 1px));
     transition: 0.6s;
   }
 
@@ -47,7 +47,7 @@
   }
 
   #hello::first-letter {
-    font-size: 50px;
+    font-size: calc(50 * var(--desktop-unit, 1px));
     font-weight: bold;
     color: #c42525;
     font-family: initial;
@@ -64,7 +64,7 @@
     color: white;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
     font-family: 'Your Preferred Font', sans-serif;
-    font-size: 40px;
+    font-size: calc(40 * var(--desktop-unit, 1px));
     font-weight: bold;
     background: linear-gradient(90deg, #800000, #fd662f);
     background-clip: text;
@@ -74,9 +74,9 @@
   }
 
   .box {
-    width: 1120px;
+    width: calc(1120 * var(--desktop-unit, 1px));
     /* height: 600px; */
-    padding: 20px;
+    padding: calc(20 * var(--desktop-unit, 1px));
     margin: 0 auto;
     background: rgba(0, 0, 0, 0.8);
     position: relative;
@@ -89,8 +89,8 @@
   .poster5,
   .poster6,
   .poster7 {
-    width: 150px;
-    height: 210px;
+    width: calc(150 * var(--desktop-unit, 1px));
+    height: calc(210 * var(--desktop-unit, 1px));
     position: relative;
     border-radius: 3px;
   }
@@ -113,10 +113,10 @@
     background-color: #222;
     color: #FF5733;
     text-align: center;
-    padding: 10px;
+    padding: calc(10 * var(--desktop-unit, 1px));
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    letter-spacing: 3px;
-    font-size: 25px;
+    letter-spacing: calc(3 * var(--desktop-unit, 1px));
+    font-size: calc(25 * var(--desktop-unit, 1px));
   }
 
   
