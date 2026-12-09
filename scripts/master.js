@@ -72,10 +72,125 @@
         });
     }
 
+    const setBackdrop = path => {
+        document.body.style.backgroundImage = 'url("' + encodeURI(path) + '")';
+    };
+    let selectBackdrop = setBackdrop;
+
+    function prepareDesktopBackdrops(carousel) {
+        const desktop = matchMedia('(min-width: 861px) and (hover: hover) and (pointer: fine)');
+        const posters = [...carousel.querySelectorAll('[data-background]')];
+        const decoded = new Map();
+        let speculative, requested, queued, selected = posters[0];
+        let currentPath = selected.dataset.background;
+
+        function source(poster) {
+            const fits = innerWidth * devicePixelRatio <= 2304 && innerHeight * devicePixelRatio <= 1533;
+            return fits && poster.dataset.desktopBackground || poster.dataset.background;
+        }
+
+        function load(path, priority) {
+            const image = new Image();
+            image.fetchPriority = priority;
+            image.src = path;
+            return { path, image };
+        }
+
+        function remember(job) {
+            decoded.delete(job.path);
+            decoded.set(job.path, job.image);
+            if (decoded.size > 2) decoded.delete(decoded.keys().next().value);
+        }
+
+        function warm(poster) {
+            if (!desktop.matches || document.hidden || navigator.connection?.saveData || requested) return;
+            const path = source(poster);
+            if (path === currentPath || decoded.has(path) || speculative?.path === path) return;
+            if (speculative) {
+                queued = poster;
+                return;
+            }
+            const job = speculative = load(path, 'low');
+            job.image.decode().then(() => {
+                if (job === speculative) remember(job);
+            }).catch(() => {}).finally(() => {
+                if (job !== speculative) return;
+                speculative = null;
+                const next = queued;
+                queued = null;
+                if (next) warm(next);
+            });
+        }
+
+        function warmNext() {
+            const next = posters[(posters.indexOf(selected) + 1) % posters.length];
+            warm(next);
+        }
+
+        selectBackdrop = (original, panel) => {
+            const poster = posters.find(item => item.dataset.panel === panel);
+            if (poster) selected = poster;
+            const path = desktop.matches && poster ? source(poster) : original;
+            if (requested?.path === path && desktop.matches) return;
+            if (requested) requested.image.removeAttribute('src');
+            requested = null;
+            queued = null;
+            if (!desktop.matches || !poster) {
+                currentPath = path;
+                setBackdrop(path);
+                return;
+            }
+            if (path === currentPath || decoded.has(path)) {
+                setBackdrop(path);
+                currentPath = path;
+                warmNext();
+                return;
+            }
+            const job = requested = speculative?.path === path ? speculative : load(path, 'high');
+            if (job === speculative) speculative = null;
+            job.image.fetchPriority = 'high';
+            job.image.decode().then(() => {
+                if (job !== requested) return;
+                remember(job);
+                setBackdrop(path);
+                currentPath = path;
+            }).catch(() => {
+                if (job === requested && path !== original) {
+                    // Retry the original if the display-sized copy is unavailable.
+                    const fallback = job.image;
+                    fallback.src = original;
+                    return fallback.decode().then(() => {
+                        if (job === requested) {
+                            setBackdrop(original);
+                            currentPath = original;
+                        }
+                    }).catch(() => {});
+                }
+            }).finally(() => {
+                if (job !== requested) return;
+                requested = null;
+                warmNext();
+            });
+        };
+        for (const poster of posters) {
+            poster.addEventListener('pointerenter', () => warm(poster));
+            poster.addEventListener('focus', () => warm(poster));
+        }
+        addEventListener('resize', () => {
+            if (selected.dataset.desktopBackground) selectBackdrop(selected.dataset.background, selected.dataset.panel);
+        });
+        const idle = () => {
+            if ('requestIdleCallback' in window) requestIdleCallback(warmNext);
+            else setTimeout(warmNext, 200);
+        };
+        if (document.readyState === 'complete') idle();
+        else addEventListener('load', idle, { once: true });
+    }
+
     window.changeBG = (background, panel) => {
         const selected = [...document.querySelectorAll('.content')].find(item => item.classList.contains(panel));
         if (!selected) return;
-        document.body.style.backgroundImage = 'url("' + encodeURI(background) + '")';
+        selectBackdrop(background, panel);
         for (const item of document.querySelectorAll('.content')) item.classList.toggle('active', item === selected);
         for (const item of document.querySelectorAll('.carousel-item[data-panel]')) {
             item.setAttribute('aria-pressed', String(item.dataset.panel === panel));
@@ -162,6 +277,7 @@
             }
         }
         if (carousel) {
+            prepareDesktopBackdrops(carousel);
             for (const item of carousel.querySelectorAll('[data-panel][data-background]')) {
                 item.addEventListener('click', () => window.changeBG(item.dataset.background, item.dataset.panel));
                 item.addEventListener('keydown', event => {
