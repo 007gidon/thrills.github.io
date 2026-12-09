@@ -528,3 +528,17 @@ footer p {
 }
 
 
+
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  /* The metadata starts 180px into the card. Keep 8px clear above it,
+     allowing for the transparent pixels below each logo's visible artwork.
+     max() retains the original bottom offset whenever it already clears. */
+  .banner .content { --title-clearance: calc(100% - 180px + 8px); }
+  .banner .content.nosferatu_2024 > .IT { bottom: max(170px, var(--title-clearance)); }
+  .banner .content > .martyrs { bottom: max(100px, calc(var(--title-clearance) - 34px)); }
+  .banner .content > .witch { bottom: max(120px, calc(var(--title-clearance) - 32px)); }
+  .banner .content > .blair { bottom: max(140px, calc(var(--title-clearance) - 8px)); }
+  .banner .content > .scream { bottom: max(120px, calc(var(--title-clearance) - 1px)); }
+  .banner .content > .evil_dead { bottom: max(150px, calc(var(--title-clearance) - 1px)); }
+  .banner .content > .x { bottom: max(140px, calc(var(--title-clearance) - 9px)); }
+}
