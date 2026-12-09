@@ -82,7 +82,45 @@
         }
     };
 
+    function initFilmPremises() {
+        for (const [index, anchor] of document.querySelectorAll('[data-premise]').entries()) {
+            const range = document.createRange();
+            const detail = anchor.matches('h1');
+            if (detail) {
+                const metadata = anchor.parentElement.querySelector(':scope > .banner');
+                if (!metadata) continue;
+                range.setStartAfter(anchor);
+                range.setEndBefore(metadata);
+            } else {
+                range.selectNodeContents(anchor);
+            }
+            const original = range.extractContents();
+            const summary = document.createElement(detail ? 'p' : 'span');
+            summary.textContent = anchor.dataset.premise;
+            range.insertNode(summary);
+
+            const full = document.createElement(detail ? 'div' : 'span');
+            full.id = detail ? 'full-film-synopsis' : 'full-feature-' + index;
+            full.hidden = true;
+            full.append(original);
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'premise-toggle';
+            toggle.textContent = 'Read more';
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-controls', full.id);
+            toggle.addEventListener('click', () => {
+                full.hidden = !full.hidden;
+                summary.hidden = !full.hidden;
+                toggle.textContent = full.hidden ? 'Read more' : 'Read less';
+                toggle.setAttribute('aria-expanded', String(!full.hidden));
+            });
+            summary.after(full, toggle);
+        }
+    }
+
     function init() {
+        initFilmPremises();
         const status = document.createElement('div');
         status.id = 'watchlist-status';
         status.setAttribute('role', 'status');
