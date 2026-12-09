@@ -271,3 +271,77 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
   .box { min-width: 0; max-width: calc(100% - 1.5rem); }
   .box img { max-width: 100%; }
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .banner .carousel-box { min-width: 0; }
+  .banner .carousel.static-carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 37%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: .65rem;
+    scrollbar-width: thin;
+    scrollbar-color: #917478 transparent;
+  }
+  .banner .static-carousel .carousel-item { scroll-snap-align: start; }
+
+  /* A viewport-sized layer keeps the original artwork framed on long pages. */
+  body:has(> .box .box2), body:has(> .banner > .carousel-box) {
+    isolation: isolate;
+  }
+  body:has(> .box .box2)::before, body:has(> .banner > .carousel-box)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+  }
+  nav.menu {
+    background: rgb(13 7 10 / 58%) !important;
+    text-shadow: 0 1px 3px #000;
+    box-shadow: 0 1px 4px #0006;
+    padding: .2rem .4rem;
+  }
+  nav.menu > ul { gap: 0 .1rem; }
+  nav.menu > ul > li > a { padding: 0 .43rem; box-sizing: border-box; }
+  .banner:has(> .carousel-box)::before { background: rgb(0 0 0 / 18%); }
+  .banner:has(> .carousel-box) > .content { background: rgb(16 9 13 / 68%); }
+  .banner .content > img {
+    display: block;
+    position: static;
+    width: min(100%, 12rem);
+    height: 3.1rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .banner .content h4 { margin: .65rem 0 0; }
+  .box:has(> .box2) {
+    background-color: rgb(12 8 10 / 62%);
+    box-shadow: 0 2px 12px #0007;
+  }
+  .box > .box2 { text-shadow: 0 1px 3px #000; }
+  .box > .box2 .premise-toggle {
+    display: block;
+    min-height: 44px;
+    padding: .25rem .7rem;
+    background: rgb(16 9 13 / 72%);
+    color: #fff;
+    border: 1px solid #917478;
+    border-radius: .25rem;
+    cursor: pointer;
+  }
+  .banner .content > img[src="pictures/nosferatu_png.webp"] { content: url("../pictures/portrait-title-0.webp"); }
+  .banner .content > img[src="pictures/martyrs_logo.png"] { content: url("../pictures/portrait-title-1.webp"); }
+  .banner .content > img[src="pictures/pearl-title.png"] { content: url("../pictures/portrait-title-2.webp"); }
+  .banner .content > img[src="pictures/the witch-logo.png"] { content: url("../pictures/portrait-title-3.webp"); }
+  .banner .content > img[src="pictures/blair_witch_logo.png"] { content: url("../pictures/portrait-title-4.webp"); }
+  .banner .content > img[src="pictures/scream_title.png"] { content: url("../pictures/portrait-title-5.webp"); }
+  .banner .content > img[src="pictures/evil_dead(2013)_logo2.png"] { content: url("../pictures/portrait-title-6.webp"); }
+  .banner .content > img[src="pictures/x_logo.png"] { content: url("../pictures/portrait-title-7.webp"); }
+}
