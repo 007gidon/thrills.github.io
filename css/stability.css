@@ -272,6 +272,36 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
   .box img { max-width: 100%; }
 }
 
+.content p .premise-toggle {
+  margin-inline-start: .4em;
+  padding: .2em .3em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.box > .box2 .premise-toggle {
+  display: block;
+  min-height: 44px;
+  padding: .25rem .7rem;
+  background: rgb(16 9 13 / 72%);
+  color: #fff;
+  border: 1px solid #917478;
+  border-radius: .25rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) and (orientation: portrait),
+       (orientation: landscape) and (pointer: coarse) and (hover: none) and (max-height: 600px) and (max-width: 1120px) {
+  nav.menu {
+    background: rgb(13 7 10 / 58%) !important;
+    text-shadow: 0 1px 3px #000;
+    box-shadow: 0 1px 4px #0006;
+  }
+}
+
 @media (max-width: 600px) and (orientation: portrait) {
   .banner .carousel-box { min-width: 0; }
   .banner .carousel.static-carousel {
@@ -302,12 +332,7 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
     background-size: cover;
     background-position: center;
   }
-  nav.menu {
-    background: rgb(13 7 10 / 58%) !important;
-    text-shadow: 0 1px 3px #000;
-    box-shadow: 0 1px 4px #0006;
-    padding: .2rem .4rem;
-  }
+  nav.menu { padding: .2rem .4rem; }
   nav.menu > ul { gap: 0 .1rem; }
   nav.menu > ul > li > a { padding: 0 .43rem; box-sizing: border-box; }
   .banner:has(> .carousel-box)::before { background: rgb(0 0 0 / 18%); }
@@ -326,16 +351,6 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
     box-shadow: 0 2px 12px #0007;
   }
   .box > .box2 { text-shadow: 0 1px 3px #000; }
-  .box > .box2 .premise-toggle {
-    display: block;
-    min-height: 44px;
-    padding: .25rem .7rem;
-    background: rgb(16 9 13 / 72%);
-    color: #fff;
-    border: 1px solid #917478;
-    border-radius: .25rem;
-    cursor: pointer;
-  }
   .banner .content > img[src="pictures/nosferatu_png.webp"] { content: url("../pictures/portrait-title-0.webp"); }
   .banner .content > img[src="pictures/martyrs_logo.png"] { content: url("../pictures/portrait-title-1.webp"); }
   .banner .content > img[src="pictures/pearl-title.png"] { content: url("../pictures/portrait-title-2.webp"); }
