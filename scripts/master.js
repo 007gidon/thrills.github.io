@@ -234,7 +234,35 @@
         }
     }
 
+    // Reuse the site's existing key, aliases and storage fallback in static features.
+    window.thrillsWatchlist = Object.freeze({
+        has(title) { return readList().some(item => key(item) === key(title)); },
+        add(title) {
+            const value = clean(title);
+            if (!value || this.has(value)) return { added: false, persistent: !storageUnavailable };
+            writeList([...readList(), value]);
+            render();
+            announce('Added ' + value + ' to My List.');
+            return { added: true, persistent: !storageUnavailable };
+        }
+    });
+
+    function initRouletteNavigation() {
+        const nav = document.querySelector('nav.menu > ul');
+        const home = nav?.querySelector('#hello[href]');
+        if (!home || nav.querySelector('a[href$="horror-roulette.html"]')) return;
+        const from = new URL(home.getAttribute('href'), document.baseURI);
+        const href = new URL('pages/horror-roulette.html', from);
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = href.href;
+        link.textContent = 'Horror Roulette';
+        item.append(link);
+        nav.append(item);
+    }
+
     function init() {
+        initRouletteNavigation();
         initFilmPremises();
         const status = document.createElement('div');
         status.id = 'watchlist-status';
