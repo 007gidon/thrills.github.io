@@ -361,13 +361,11 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
   .banner .content > img[src="pictures/x_logo.png"] { content: url("../pictures/portrait-title-7.webp"); }
 }
 
-/* Scale fixed design lengths gradually on roomy desktops. At 1536 CSS pixels
-   (a 1920px screen at 125% zoom) the regular layout is still in effect.
-   At 1920 CSS pixels, match the approved 1750px film panel (1120 × 1.5625).
-   The Faculty retains its separately approved desktop sizing. */
-@media (min-width: 1537px) {
+/* Match The Faculty's desktop proportions in CSS viewport pixels.
+   A 1536px viewport uses a 1.25px sizing unit; 1920px reaches the cap. */
+@media (min-width: 1400px) {
   html:not(:has(link[href$="/the faculty.css"])) {
-    --desktop-unit: clamp(1px, calc(1px + (100vw - 1536px) * 0.00146484375), 1.5625px);
+    --desktop-unit: clamp(1px, calc(100vw / 1228.8), 1.5625px);
     font-size: calc(16 * var(--desktop-unit));
   }
   html:has(link[href*="materialize.min.css"]):not(:has(link[href$="/the faculty.css"])) {
@@ -389,7 +387,7 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
 
 /* The common film template shares these dimensions. The individually styled
    films keep the measurements defined in their own stylesheets. */
-@media (min-width: 1537px) {
+@media (min-width: 1400px) {
   @scope (html:has(link[href*="/movies.css/"]):not(:has(
     link[href$="/green room.css"],
     link[href$="/nosferatu_2024.css"],
