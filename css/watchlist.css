@@ -32,7 +32,7 @@
     background: #2a1719;
     color: #fff4ee;
     cursor: pointer;
-    min-height: 44px;
+    min-height: calc(44 * var(--desktop-unit, 1px));
     padding: .45rem .65rem;
     margin: .35rem 0;
 }

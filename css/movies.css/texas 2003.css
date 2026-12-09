@@ -118,7 +118,7 @@ h1 {
 }
 
 #wassup{
-    font-size: 60px;
+    font-size: calc(60 * var(--desktop-unit, 1px));
 }
 
 /* Styling for paragraphs */

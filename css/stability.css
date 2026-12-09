@@ -360,3 +360,87 @@ body:has(> .banner > .carousel-box) > :is(.banner, footer),
   .banner .content > img[src="pictures/evil_dead(2013)_logo2.png"] { content: url("../pictures/portrait-title-6.webp"); }
   .banner .content > img[src="pictures/x_logo.png"] { content: url("../pictures/portrait-title-7.webp"); }
 }
+
+/* Scale fixed design lengths gradually on roomy desktops. At 1536 CSS pixels
+   (a 1920px screen at 125% zoom) the regular layout is still in effect.
+   At 1920 CSS pixels, match the approved 1750px film panel (1120 × 1.5625).
+   The Faculty retains its separately approved desktop sizing. */
+@media (min-width: 1537px) {
+  html:not(:has(link[href$="/the faculty.css"])) {
+    --desktop-unit: clamp(1px, calc(1px + (100vw - 1536px) * 0.00146484375), 1.5625px);
+    font-size: calc(16 * var(--desktop-unit));
+  }
+  html:has(link[href*="materialize.min.css"]):not(:has(link[href$="/the faculty.css"])) {
+    font-size: calc(15 * var(--desktop-unit));
+  }
+  /* Materialize uses fixed desktop dimensions for these components. */
+  html:has(link[href*="materialize.min.css"]):not(:has(link[href$="/the faculty.css"])) {
+    nav.menu { height: calc(64 * var(--desktop-unit)); line-height: calc(64 * var(--desktop-unit)); }
+    nav.menu ul a { padding-inline: calc(15 * var(--desktop-unit)); }
+    .carousel:not(.static-carousel) { height: calc(400 * var(--desktop-unit)); }
+    .carousel:not(.static-carousel) .carousel-item {
+      width: calc(200 * var(--desktop-unit));
+      height: calc(200 * var(--desktop-unit));
+    }
+    .box iframe { max-inline-size: calc(1080 * var(--desktop-unit)); }
+    .box2 .button a, .banner .content .button a { min-block-size: calc(44 * var(--desktop-unit)); }
+  }
+}
+
+/* The common film template shares these dimensions. The individually styled
+   films keep the measurements defined in their own stylesheets. */
+@media (min-width: 1537px) {
+  @scope (html:has(link[href*="/movies.css/"]):not(:has(
+    link[href$="/green room.css"],
+    link[href$="/nosferatu_2024.css"],
+    link[href$="/scary stories to tell in the dark.css"],
+    link[href$="/the faculty.css"]
+  ))) {
+    #hello {
+      margin-left: calc(15 * var(--desktop-unit));
+      font-size: calc(40 * var(--desktop-unit));
+      margin-right: calc(100 * var(--desktop-unit));
+    }
+    #hello::first-letter {
+      font-size: calc(50 * var(--desktop-unit));
+    }
+    footer {
+      padding: calc(10 * var(--desktop-unit));
+      letter-spacing: calc(3 * var(--desktop-unit));
+      font-size: calc(25 * var(--desktop-unit));
+    }
+    .box {
+      width: calc(1120 * var(--desktop-unit));
+      padding: calc(20 * var(--desktop-unit));
+    }
+    .box .box2 {
+      padding-right: calc(15 * var(--desktop-unit));
+    }
+    .picture img {
+      width: calc(225 * var(--desktop-unit));
+      height: calc(300 * var(--desktop-unit));
+      padding-left: calc(15 * var(--desktop-unit));
+      padding-top: calc(25 * var(--desktop-unit));
+    }
+    #img {
+      padding-right: calc(15 * var(--desktop-unit));
+    }
+    h1 {
+      padding-right: calc(15 * var(--desktop-unit));
+    }
+    span {
+      padding: 0 calc(10 * var(--desktop-unit));
+      font-size: calc(23 * var(--desktop-unit));
+    }
+    .box2 .button a {
+      padding: calc(6 * var(--desktop-unit)) calc(20 * var(--desktop-unit));
+      margin-right: calc(10 * var(--desktop-unit));
+      margin-top: calc(5 * var(--desktop-unit));
+      margin-bottom: calc(5 * var(--desktop-unit));
+      letter-spacing: calc(1 * var(--desktop-unit));
+    }
+    #pi {
+      font-size: calc(20 * var(--desktop-unit));
+    }
+  }
+}

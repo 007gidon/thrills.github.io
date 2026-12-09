@@ -31,11 +31,11 @@ nav.menu {
 #hello {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     color: #fff;
-    margin-left: 15px;
-    font-size: 40px;
+    margin-left: calc(15 * var(--desktop-unit, 1px));
+    font-size: calc(40 * var(--desktop-unit, 1px));
     text-shadow: 8px 2px 4px rgba(0, 0, 0, 0.8);
     float: left;
-    margin-right: 100px;
+    margin-right: calc(100 * var(--desktop-unit, 1px));
     transition: 0.5s;
 }
 
@@ -46,7 +46,7 @@ nav.menu {
 }
 
 #hello::first-letter {
-    font-size: 50px;
+    font-size: calc(50 * var(--desktop-unit, 1px));
     font-weight: bold;
     color: #c42525;
     font-family: initial;
@@ -59,7 +59,7 @@ footer {
     background-position: center;
     background-repeat: no-repeat;
     text-align: center;
-    padding: 50px 20px;
+    padding: calc(50 * var(--desktop-unit, 1px)) calc(20 * var(--desktop-unit, 1px));
     width: 100%;
     border-top: 2px solid #2a0808;
     box-shadow: inset 0 20px 20px rgba(0, 0, 0, 0.8);
@@ -70,7 +70,7 @@ footer p {
     font-family: 'Courier New', Courier, monospace, serif;
     font-size: 1.1rem;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: calc(3 * var(--desktop-unit, 1px));
     text-transform: uppercase;
     text-shadow: 0 0 10px rgba(255, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.9);
     margin: 0;
@@ -78,8 +78,8 @@ footer p {
 
 /* Styling for a container with class 'box' */
 .box {
-    width: 1120px;
-    padding: 20px;
+    width: calc(1120 * var(--desktop-unit, 1px));
+    padding: calc(20 * var(--desktop-unit, 1px));
     margin: 0 auto;
     background: rgba(0, 0, 0, 0.8);
     position: relative;
@@ -87,14 +87,14 @@ footer p {
 
 .box .box2 {
     color: white;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 .picture img {
-    width: 225px;
-    height: 300px;
-    padding-left: 15px;
-    padding-top: 25px;
+    width: calc(225 * var(--desktop-unit, 1px));
+    height: calc(300 * var(--desktop-unit, 1px));
+    padding-left: calc(15 * var(--desktop-unit, 1px));
+    padding-top: calc(25 * var(--desktop-unit, 1px));
     transition: 0.8s;
 }
 
@@ -106,12 +106,12 @@ footer p {
 
 #img {
     float: left;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 h1 {
     color: #800000;
-    padding-right: 15px;
+    padding-right: calc(15 * var(--desktop-unit, 1px));
 }
 
 p {
@@ -124,9 +124,9 @@ li {
 }
 
 span {
-    padding: 0 10px;
+    padding: 0 calc(10 * var(--desktop-unit, 1px));
     border-right: 1px solid rgba(255, 255, 255, 0.5);
-    font-size: 23px;
+    font-size: calc(23 * var(--desktop-unit, 1px));
 }
 
 span:last-child {
@@ -145,15 +145,15 @@ span:last-child {
 .box2 .button a {
     position: relative;
     display: inline-block;
-    padding: 6px 20px;
-    margin-right: 10px;
-    margin-top: 5px;
-    margin-bottom: 5px;
+    padding: calc(6 * var(--desktop-unit, 1px)) calc(20 * var(--desktop-unit, 1px));
+    margin-right: calc(10 * var(--desktop-unit, 1px));
+    margin-top: calc(5 * var(--desktop-unit, 1px));
+    margin-bottom: calc(5 * var(--desktop-unit, 1px));
     background: var(--primary);
     color: wheat;
     text-decoration: none;
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: calc(1 * var(--desktop-unit, 1px));
     text-transform: uppercase;
     transition: 1s;
     cursor: pointer;
@@ -175,6 +175,6 @@ span:last-child {
 }
 
 #pi {
-    font-size: 20px;
+    font-size: calc(20 * var(--desktop-unit, 1px));
     color: #800000;
 }
