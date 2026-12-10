@@ -39,6 +39,8 @@
     byId('genre').append(main);
     optionGroup('genre', 'All film tags', genres);
     optionGroup('genre', 'Original collections', groups);
+    const authored = unique(films.flatMap(f => f.sourceGenres)).sort();
+    optionGroup('genre', 'Original film labels', authored.filter(label => !genres.includes(label) && !groups.includes(label)));
     const years = unique(films.map(f => f.year)).sort((a,b) => b-a);
     const decade = year => Math.floor(year/10)*10 + 's';
     optionGroup('period', 'Decades', unique(years.map(decade)));
@@ -102,7 +104,7 @@
         const query = byId('query').value.trim().toLowerCase();
         const period = byId('period').value, runtime = byId('runtime').value;
         matches = films.filter(f => f.title.toLowerCase().includes(query) &&
-            (!selected.size || [...f.genres,...f.groups,...f.genreIds.map(id => 'main:'+id)].some(g => selected.has(g))) &&
+            (!selected.size || [...f.genres,...f.groups,...f.sourceGenres,...f.genreIds.map(id => 'main:'+id)].some(g => selected.has(g))) &&
             (!period || String(f.year) === period || decade(f.year) === period) &&
             (!byId('rating').value || f.rating >= Number(byId('rating').value)) &&
             (!byId('top').checked || f.top) && (!byId('hiddenOnly').checked || f.hidden) &&
