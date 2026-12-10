@@ -1,0 +1,142 @@
+[
+  {
+    "id": "supernatural",
+    "label": "Supernatural Horror",
+    "aliases": [
+      "Supernatural"
+    ]
+  },
+  {
+    "id": "slasher",
+    "label": "Slasher Horror",
+    "aliases": [
+      "Slasher"
+    ]
+  },
+  {
+    "id": "psychological",
+    "label": "Psychological Horror",
+    "aliases": [
+      "Psychological"
+    ]
+  },
+  {
+    "id": "gothic",
+    "label": "Gothic Horror",
+    "aliases": [
+      "Gothic"
+    ]
+  },
+  {
+    "id": "vampire",
+    "label": "Vampire Horror",
+    "aliases": [
+      "Vampire"
+    ]
+  },
+  {
+    "id": "werewolf",
+    "label": "Werewolf Horror",
+    "aliases": [
+      "Werewolf"
+    ]
+  },
+  {
+    "id": "zombie",
+    "label": "Zombie Horror",
+    "aliases": [
+      "Zombie"
+    ]
+  },
+  {
+    "id": "creature-feature",
+    "label": "Creature Feature",
+    "aliases": [
+      "Creature Feature"
+    ]
+  },
+  {
+    "id": "science-fiction",
+    "label": "Sci-Fi Horror",
+    "aliases": [
+      "Science Fiction"
+    ]
+  },
+  {
+    "id": "body",
+    "label": "Body Horror",
+    "aliases": [
+      "Body Horror"
+    ]
+  },
+  {
+    "id": "survival",
+    "label": "Survival Horror",
+    "aliases": [
+      "Survival"
+    ]
+  },
+  {
+    "id": "home-invasion",
+    "label": "Home Invasion",
+    "aliases": [
+      "Home Invasion"
+    ]
+  },
+  {
+    "id": "found-footage",
+    "label": "Found Footage",
+    "aliases": [
+      "Found Footage"
+    ]
+  },
+  {
+    "id": "folk",
+    "label": "Folk Horror",
+    "aliases": [
+      "Folk"
+    ]
+  },
+  {
+    "id": "comedy",
+    "label": "Horror Comedy",
+    "aliases": [
+      "Comedy"
+    ]
+  },
+  {
+    "id": "possession",
+    "label": "Possession Horror",
+    "aliases": [
+      "Possession"
+    ]
+  },
+  {
+    "id": "splatter",
+    "label": "Splatter Horror",
+    "aliases": [
+      "Splatter"
+    ]
+  },
+  {
+    "id": "haunted-house",
+    "label": "Haunted House",
+    "aliases": [
+      "Haunted House"
+    ]
+  },
+  {
+    "id": "cult",
+    "label": "Cult Horror",
+    "aliases": [
+      "Cult"
+    ]
+  },
+  {
+    "id": "torture",
+    "label": "Torture Horror",
+    "aliases": [
+      "Torture"
+    ]
+  }
+]
