@@ -1,0 +1,38 @@
+.movies {--still:url('../pictures/nosferatu_2024.jpg'); background-color:#100d10}
+.movies::before {height:29rem;background-image:linear-gradient(90deg,#100d10ef 0%,#100d1080 56%,#100d101a),var(--still);background-position:center,center 35%}
+.movies .gem-intro {padding-block:clamp(3rem,7vw,6rem) 2rem}
+.movies .gem-intro div {max-width:48ch;color:#ecdbdc}
+.movies #stats {display:flex;flex-wrap:wrap;gap:1rem clamp(1rem,4vw,4rem);border-block:1px solid #61434c;padding:1.2rem 0;margin:0 0 2rem}
+#stats dt,.movies form label {color:#e2c8cc;font-size:.84rem}
+#stats dd {font: bold 1.8rem Georgia,serif;margin:0}
+#stats div {display:flex;flex-direction:column-reverse}
+.toolbar,#filters {display:grid;gap:.8rem;align-items:end;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}
+.movies form select,.movies form input[type=search] {box-sizing:border-box;display:block;width:100%;min-width:0;height:44px;margin:.35rem 0 0;padding:0 .7rem;border:1px solid #654852;border-radius:4px;background:#211a20;color:white;font:inherit}
+.movies [hidden] {display:none!important}
+#filters {grid-template-columns:repeat(4,minmax(0,1fr));background:#21191f;padding:1rem;margin-top:1rem;border:1px solid #533944}
+#filters p,.flags {grid-column:1/-1;margin:0}
+.flags,#chips {display:flex;gap:.5rem 1rem;flex-wrap:wrap}
+.flags label {display:flex;align-items:center;min-height:44px;cursor:pointer}
+.movies .flags input {position:static!important;opacity:1!important;pointer-events:auto!important;accent-color:#ac465a;width:18px;height:18px}
+#chips button {margin-top:.7rem}
+.countrow {display:flex;align-items:center;justify-content:space-between;margin:.8rem 0;color:#d3b7bc}
+.movies .countrow button {background:transparent;border:0;text-decoration:underline}
+#grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:1.7rem 1rem}
+.film {min-width:0;display:flex;flex-direction:column}
+.film a {color:#fff;text-decoration:none}
+.art {position:relative;display:block;overflow:hidden;border-radius:4px;background:#251f22;aspect-ratio:2/3}
+.art img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .32s}
+.art span,.art em {position:absolute;left:.5rem;border-radius:2px;padding:.28rem .46rem;background:#351422ed;color:#ffe3e5;font-size:.75rem}
+.art span {top:.5rem}
+.art em {bottom:.6rem;opacity:0;background:#100d10df;font-style:normal}
+.art:hover img,.art:focus-visible img {transform:scale(1.04)}
+.art:hover em,.art:focus-visible em {opacity:1}
+.film h2 {font:bold 1.17rem/1.2 Georgia,serif;margin:.5rem 0;min-height:2.4em}
+.film small {margin-top:.7rem;color:#f0c1c0}
+.film details {color:#cebcc2;font-size:.85rem;margin:auto 0 .4rem}
+.film summary {cursor:pointer;padding:.45rem 0}
+.movies .film button {align-self:start;font-size:.84rem;background:#22191e}
+#more {display:block;margin:2rem auto}
+#empty {padding:3rem;text-align:center;background:#22191e}
+@media(max-width:600px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem .7rem}.toolbar,#filters{grid-template-columns:minmax(0,1fr) auto}.toolbar label:first-child{grid-column:1/-1}#filters{grid-template-columns:repeat(2,minmax(0,1fr))}.movies #stats{display:grid;grid-template-columns:1fr 1fr}.movies .gem-intro{padding-top:2.4rem}.film h2{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){.art img{transition:none}}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movies | Thrills And Chills</title>
+<link rel="icon" href="../pictures/ghost.png">
+<link rel="stylesheet" href="../css/Top_List.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+<link rel="stylesheet" href="../css/stability.css">
+<link rel="stylesheet" href="../css/watchlist.css"><link rel="stylesheet" href="../css/hidden-gems.css">
+<script defer src="../scripts/movies.generated.js"></script><script defer src="../scripts/movies.js"></script><script defer src="../scripts/master.js"></script>
+<link rel="stylesheet" href="../css/movies-library.css"></head><body class="gems movies">    <nav class="menu">
+        <ul>
+            <a href="../index.html" id="hello">Thrills And Chills</a>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="Top_List.html">Top List</a></li>
+            <li><a href="hidden-gems.html">Hidden Gems</a></li>
+            <li><a href="movies.html" class="active" aria-current="page">Movies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="mylist.html">My List</a></li>
+
+
+        </ul>
+    </nav>
+<main>
+<header class="gem-intro"><h1>MOVIES</h1><p>Every nightmare has a story.</p><div>Explore the darker side of cinema. Discover horror films across decades, genres, and nightmares.</div></header>
+<dl id="stats"></dl>
+<section aria-label="Movie library">
+<form id="controls"><div class="toolbar">
+<label>Search by title<input id="query" type="search" placeholder="Search movies..."></label>
+<label>Sort by<select id="order"></select></label>
+<button type="button" id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+</div><div id="filters" hidden>
+<label>Horror subgenre<select id="genre"><option value="">Select subgenre…</option></select></label>
+<label>Year or decade<select id="period"><option value="">All years</option></select></label>
+<label>Personal rating<select id="rating"><option value="">All ratings</option></select></label>
+<label>Runtime<select id="runtime"><option value="">Any runtime</option><option value="short">Under 90 minutes</option><option value="mid">90–120 minutes</option><option value="long">Over 120 minutes</option></select></label>
+<div class="flags"><label><input id="hiddenOnly" type="checkbox"> Hidden Gems only</label><label><input id="top" type="checkbox"> Top List only</label></div>
+<p>Choose any number of subgenres. Films matching any selected subgenre are included.</p></div>
+<div id="chips"></div><div class="countrow"><p id="count" role="status"></p><button type="reset">Clear filters</button></div></form>
+<div id="grid"></div><p id="empty" hidden>No nightmares found. Try changing your filters.</p><button id="more" hidden>Load more movies</button>
+</section></main></body></html>
