@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0b0b">
+<meta name="description" content="Can't decide what horror film to watch? Spin the Thrills And Chills horror roulette.">
+<title>Horror Roulette | Thrills And Chills</title>
+<link rel="icon" href="../pictures/ghost.png">
+<link rel="stylesheet" href="../css/roulette.css">
+<script defer src="../scripts/master.js"></script>
+<script defer src="../scripts/roulette-catalog.generated.js"></script>
+<script defer src="../scripts/roulette.js"></script>
+</head>
+<body class="roulette-page">
+<a class="rr-skip" href="#roulette">Skip to roulette</a>
+<header class="rr-header">
+  <nav aria-label="Main">
+    <a class="rr-brand" href="../index.html">Thrills And Chills</a>
+    <div class="rr-nav">
+      <a href="../index.html">Home</a>
+      <a href="Top_List.html">Top List</a>
+      <a href="subgenres.html">Subgenres</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="mylist.html">My List</a>
+      <a href="horror-roulette.html" aria-current="page">Horror Roulette</a>
+    </div>
+  </nav>
+</header>
+<main id="roulette" class="rr-main">
+  <div class="rr-hero">
+    <div class="rr-kicker"><i></i> THE LATE SHOW <i></i></div>
+    <h1>HORROR <span>ROULETTE</span></h1>
+    <p>Let fate decide your nightmare.</p>
+  </div>
+  <div class="rr-stage">
+    <section class="rr-machine" aria-label="Roulette wheel">
+      <span class="rr-machine-label" aria-hidden="true"><i></i> THE WHEEL</span>
+      <div class="rr-wheel" aria-hidden="true">
+        <div class="rr-pointer"></div>
+        <svg id="rr-disc" viewBox="0 0 400 400" focusable="false">
+          <defs>
+            <radialGradient id="rr-dark" r="75%"><stop stop-color="#351522"/><stop offset="1" stop-color="#100a11"/></radialGradient>
+            <radialGradient id="rr-burgundy" r="75%"><stop stop-color="#813043"/><stop offset="1" stop-color="#37101d"/></radialGradient>
+            <radialGradient id="rr-red" r="75%"><stop stop-color="#b4424c"/><stop offset="1" stop-color="#570e20"/></radialGradient>
+            <linearGradient id="rr-brass" x2="0.75" y2="1"><stop stop-color="#DAC394"/><stop offset=".53" stop-color="#695037"/><stop offset="1" stop-color="#c1a16b"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="194" fill="#150a10" stroke="#563f34" stroke-width="2"/>
+          <circle cx="200" cy="200" r="186" fill="none" stroke="#2e1d1c" stroke-width="12"/>
+          <g id="rr-ticks"></g>
+          <circle cx="200" cy="200" r="169" fill="#26131e" stroke="url(#rr-brass)" stroke-width="2"/>
+          <g id="rr-slices"></g>
+          <circle cx="200" cy="200" r="117" fill="none" stroke="#ffceb1" opacity=".19" stroke-dasharray="1 4"/>
+          <circle cx="200" cy="200" r="78" fill="none" stroke="#ffc996" opacity=".25"/>
+        </svg>
+        <div class="rr-hub"><small>THE</small><strong>FATE</strong><small>◆</small></div>
+      </div>
+      <p class="rr-wheel-caption"><span></span> ONE SPIN. NO ALIBIS. <span></span></p>
+    </section>
+    <section class="rr-console" aria-labelledby="rr-filter-title">
+      <div class="rr-kicker rr-left"><i></i> MAKE IT YOURS</div>
+      <h2 id="rr-filter-title">Stack the odds.</h2>
+      <p class="rr-console-intro">Pick filters, or spin the whole catalogue.</p>
+      <form id="rr-form">
+        <div class="rr-filters">
+          <label>Horror genre <select id="rr-genre" name="genre"><option value="">All genres</option></select></label>
+          <label>Release decade <select id="rr-decade" name="decade"><option value="">All decades</option></select></label>
+          <label>Minimum rating <select id="rr-rating" name="rating"><option value="">Any rating</option><option value="6">6.0 / 10 and up</option><option value="7">7.0 / 10 and up</option><option value="8">8.0 / 10 and up</option><option value="9">9.0 / 10 and up</option><option value="9.5">9.5 / 10 and up</option><option value="10">10 / 10 only</option></select></label>
+          <label id="rr-switch" class="rr-switch"><input id="rr-gems" type="checkbox" name="hidden"><span class="rr-switch-look" aria-hidden="true"></span><span>Hidden Gems Only</span></label>
+        </div>
+        <div class="rr-pool"><output id="rr-count" for="rr-genre rr-decade rr-rating rr-gems" aria-live="polite">Loading catalogue…</output><button type="button" id="rr-clear">All Movies</button></div>
+        <button class="rr-primary" id="rr-spin" type="submit" disabled><span aria-hidden="true">✦</span> SPIN YOUR FATE</button>
+        <p class="rr-note">No repeats on back-to-back spins when there’s more than one match.</p>
+      </form>
+      <noscript><p>Turn on JavaScript to spin. You can still browse the <a href="subgenres.html">full catalogue</a>.</p></noscript>
+    </section>
+  </div>
+  <section id="rr-result" class="rr-result" aria-labelledby="rr-winner-title" hidden>
+    <div class="rr-result-art" aria-hidden="true"><span></span></div>
+    <div class="rr-poster" id="rr-poster-frame"><span aria-hidden="true">THRILLS<br>&amp; CHILLS</span><img id="rr-poster" alt="" decoding="async"></div>
+    <div class="rr-result-info">
+      <div class="rr-kicker rr-left"><i></i> TONIGHT’S NIGHTMARE</div>
+      <h2 id="rr-winner-title" tabindex="-1"></h2>
+      <div class="rr-meta"><span id="rr-year"></span><span id="rr-category"></span><span id="rr-score"></span><span id="rr-gem-badge" hidden>HIDDEN GEM</span></div>
+      <p id="rr-premise"></p>
+      <div class="rr-actions">
+        <a id="rr-view" class="rr-primary" href="subgenres.html">View Movie</a>
+        <button id="rr-add" type="button">Add to My List</button>
+        <button id="rr-again" type="button">Spin Again</button>
+        <button id="rr-share" type="button">Share</button>
+      </div>
+      <div id="rr-copy" hidden><label>Share this film link <input type="url" readonly></label></div>
+      <p id="rr-action-status" role="status"></p>
+    </div>
+  </section>
+  <p id="rr-announcement" class="rr-sr" role="status"></p>
+</main>
+<footer class="rr-footer"><span>THRILLS AND CHILLS</span><span>Choose carefully. Or don’t.</span><a href="subgenres.html">Browse the catalogue</a></footer>
+</body>
+</html>

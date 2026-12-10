@@ -19,3 +19,16 @@ python3 tests/check-links.py
 ```
 
 The check covers the active HTML and CSS, not third-party trailers or the legacy duplicate directory.
+
+## Horror Roulette data
+
+The roulette reads a compact, generated view of the existing film pages. It is not
+a second catalogue. The generator follows links from the public catalogue pages
+so that unused drafts and duplicate copies aren't accidentally drawn. It uses the
+existing Top List → Hidden Gems entries and the existing site ratings. When you
+update catalogue content, regenerate and commit the lookup alongside your edits:
+
+```sh
+python3 scripts/build-roulette-catalog.py
+python3 scripts/build-roulette-catalog.py --check
+```
