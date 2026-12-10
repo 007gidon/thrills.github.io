@@ -10,7 +10,7 @@
     byId('feature-link').href = path(featured);
     byId('feature-save').dataset.watchTitle = featuredFilm.watch;
     byId('feature-art').src = path(featuredFilm.poster);
-    document.querySelector('.gem-feature').style.setProperty('--still', 'url("' + path(backdrop) + '")');
+    document.body.style.setProperty('--still', 'url("' + path(backdrop) + '")');
 
     const decade = film => Math.floor(film.year / 10) * 10 + 's';
     function options(id, values) {
