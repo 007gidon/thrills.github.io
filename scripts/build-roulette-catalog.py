@@ -68,7 +68,7 @@ def facets(genre):
         values.append(aliases.get(s.casefold(),s.title()))
     return list(dict.fromkeys(values)) or ["Horror"]
 
-def extract():
+def extract(all_pages=False):
     collection = json.loads((ROOT / "scripts/hidden-gems.json").read_text())
     entries = collection["entries"]
     film_names = [entry["film"] for entry in entries]
@@ -86,7 +86,7 @@ def extract():
     tracked_assets=set(subprocess.check_output(["git","ls-files","-z","pictures"],cwd=ROOT).decode().split("\0"))
     for p in sorted(MEDIA.glob("*.html")):
         source=p.relative_to(ROOT).as_posix()
-        if source not in public: continue
+        if not all_pages and source not in public: continue
         s=p.read_text()
         heading=catalog_pattern.search(s)
         poster=get_poster.search(s)
@@ -109,7 +109,7 @@ def extract():
           premise=OPENERS.get(p.name) or premise(plain(heading[1]),genre,year),url=quote(source),poster=quote(asset),
           watch=plain(watch[1]) if watch else title,hidden=source in hidden))
     unique={}
-    preference=lambda x:(not x["hidden"],bool(re.search(r'%28\d+%29\.html$',x["url"])),len(x["url"]),x["url"])
+    preference=lambda x:(unquote(x["url"]) not in public,not x["hidden"],bool(re.search(r'%28\d+%29\.html$',x["url"])),len(x["url"]),x["url"])
     for item in sorted(candidates,key=preference):
         key=(re.sub(r'[^\w]+','',re.sub(r'\s*\(\d{4}\)\s*$','',item['title'])).casefold(),item['year'])
         unique.setdefault(key,item)
