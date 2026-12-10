@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit a compact lookup from the film pages and Top List, never a second editable catalogue."""
+"""Build the roulette and ordered collection views from the film catalogue."""
 from html import unescape
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -69,11 +69,16 @@ def facets(genre):
     return list(dict.fromkeys(values)) or ["Horror"]
 
 def extract():
-    top_path="pages/Top_List.html"
-    top=(ROOT/top_path).read_text()
-    hidden_fragment=re.search(r'<h2\b[^>]*>\s*Hidden Gems\s*</h2>(.*?)(?=<h[1-3]\b|</body>)',top,re.I|re.S)
-    hidden=film_links(hidden_fragment[1],top_path) if hidden_fragment else set()
-    public=set()
+    collection = json.loads((ROOT / "scripts/hidden-gems.json").read_text())
+    entries = collection["entries"]
+    film_names = [entry["film"] for entry in entries]
+    hidden = {"pages/movies_pages/" + name for name in film_names}
+    if len(hidden) != len(entries) or collection["featured"] not in film_names:
+        raise ValueError("Invalid Hidden Gems membership or featured selection")
+    if not (ROOT / collection["backdrop"]).is_file():
+        raise ValueError("Missing featured backdrop")
+    # This previously listed film has no other public index link.
+    public = hidden | {"pages/movies_pages/drag me to hell.html"}
     for p in [ROOT/"index.html",*(ROOT/"pages").glob("*.html")]:
         public |= film_links(p.read_text(),p.relative_to(ROOT).as_posix())
     candidates=[]
@@ -120,14 +125,25 @@ def extract():
         raise ValueError(f"Hidden Gems missing from valid rows: {sorted(hidden-included)}")
     print(f"{len(rows)} films; {sum(x['hidden'] for x in rows)} Hidden Gems; {len(public)} linked pages; {len(skips)} parse skips, {len(candidates)-len(rows)} duplicate records",file=sys.stderr)
     if skips: print(skips,file=sys.stderr)
-    return rows
+    by_url = {unquote(row["url"]): row for row in rows}
+    gems = []
+    for item in entries:
+        film = by_url["pages/movies_pages/" + item["film"]]
+        gems.append(dict(film, note=item.get("note", "")))
+    featured_url = by_url["pages/movies_pages/" + collection["featured"]]["url"]
+    return rows, dict(films=gems, featured=featured_url, backdrop=quote(collection["backdrop"]))
 
 def main():
     args=argparse.ArgumentParser()
     args.add_argument("--check",action="store_true")
     options=args.parse_args()
-    rows=extract()
+    rows,gems=extract()
     data="// Generated from the existing catalogue; do not edit.\nwindow.thrillsRouletteCatalog = "+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+";\n"
+    gems_out=ROOT/"scripts/hidden-gems.generated.js"
+    gems_data="// Generated from the collection and film pages.\nwindow.hiddenGems = "+json.dumps(gems,ensure_ascii=False,separators=(',',':'))+";\n"
+    if options.check and (not gems_out.exists() or gems_out.read_text()!=gems_data):
+        sys.exit("Hidden Gems catalogue is stale")
+    if not options.check: gems_out.write_text(gems_data)
     if options.check:
         if not OUT.exists() or OUT.read_text() != data:
             sys.exit("Roulette catalogue is stale; run python3 scripts/build-roulette-catalog.py")

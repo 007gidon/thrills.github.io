@@ -168,5 +168,7 @@
   });
   engraveWheel();
   selectChoices();
+  gems.checked = new URLSearchParams(location.search).get("collection") === "hidden-gems";
   sync();
+  if (gems.checked) run();
 })();

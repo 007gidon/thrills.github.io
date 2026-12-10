@@ -34,7 +34,7 @@
     function setButton(link, isSaved) {
         link.setAttribute('aria-pressed', String(isSaved));
         link.classList.toggle('is-saved', isSaved);
-        link.textContent = isSaved ? '✓ In My List' : '+ My List';
+        link.textContent = isSaved ? '✓ In My List' : (link.dataset.addLabel || '+ My List');
     }
 
     function render() {
@@ -247,22 +247,24 @@
         }
     });
 
-    function initRouletteNavigation() {
+    function initNavigation() {
         const nav = document.querySelector('nav.menu > ul');
         const home = nav?.querySelector('#hello[href]');
-        if (!home || nav.querySelector('a[href$="horror-roulette.html"]')) return;
-        const from = new URL(home.getAttribute('href'), document.baseURI);
-        const href = new URL('pages/horror-roulette.html', from);
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = href.href;
-        link.textContent = 'Horror Roulette';
-        item.append(link);
-        nav.append(item);
+        if (!home) return;
+        for (const [page, title] of [['hidden-gems.html', 'Hidden Gems'], ['horror-roulette.html', 'Horror Roulette']]) {
+            if (nav.querySelector(`a[href$="${page}"]`)) continue;
+            const link = document.createElement('a');
+            link.href = new URL('pages/' + page, home.href);
+            link.textContent = title;
+            const item = document.createElement('li');
+            item.append(link);
+            if (page === 'hidden-gems.html') nav.querySelector('a[href$="Top_List.html"]')?.closest('li')?.after(item);
+            else nav.append(item);
+        }
     }
 
     function init() {
-        initRouletteNavigation();
+        initNavigation();
         initFilmPremises();
         const status = document.createElement('div');
         status.id = 'watchlist-status';
