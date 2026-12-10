@@ -28,7 +28,16 @@
         for (const value of values) group.append(new Option(value, value));
         byId(select).append(group);
     }
-    optionGroup('genre', 'Film subgenres', genres);
+    const main = node('optgroup');
+    main.label = 'Main subgenres';
+    const labels = new Map();
+    for (const term of window.moviesTaxonomy) {
+        const value = 'main:' + term.id;
+        labels.set(value, term.label);
+        main.append(new Option(term.label, value));
+    }
+    byId('genre').append(main);
+    optionGroup('genre', 'All film tags', genres);
     optionGroup('genre', 'Original collections', groups);
     const years = unique(films.map(f => f.year)).sort((a,b) => b-a);
     const decade = year => Math.floor(year/10)*10 + 's';
@@ -93,7 +102,7 @@
         const query = byId('query').value.trim().toLowerCase();
         const period = byId('period').value, runtime = byId('runtime').value;
         matches = films.filter(f => f.title.toLowerCase().includes(query) &&
-            (!selected.size || [...f.genres,...f.groups].some(g => selected.has(g))) &&
+            (!selected.size || [...f.genres,...f.groups,...f.genreIds.map(id => 'main:'+id)].some(g => selected.has(g))) &&
             (!period || String(f.year) === period || decade(f.year) === period) &&
             (!byId('rating').value || f.rating >= Number(byId('rating').value)) &&
             (!byId('top').checked || f.top) && (!byId('hiddenOnly').checked || f.hidden) &&
@@ -106,7 +115,7 @@
         shown = 0;
         load();
         byId('chips').replaceChildren(...Array.from(selected,g => {
-            const chip = node('button',g+' ×');
+            const chip = node('button',(labels.get(g) || g)+' ×');
             chip.type = 'button';
             chip.setAttribute('aria-label','Remove '+g);
             chip.onclick = () => { selected.delete(g); render(); };
@@ -118,7 +127,7 @@
         if (e.target.id === 'genre' && e.target.value) { selected.add(e.target.value); e.target.value = ''; }
         render();
     };
-    byId('controls').onreset = () => { selected.clear(); queueMicrotask(render); };
+    byId('controls').onreset = () => { selected.clear(); setTimeout(render, 0); };
     byId('toggle').onclick = () => {
         byId('filters').hidden = !byId('filters').hidden;
         byId('toggle').setAttribute('aria-expanded',String(!byId('filters').hidden));
